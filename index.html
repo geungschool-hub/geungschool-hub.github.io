@@ -152,15 +152,18 @@
       }
       /* 교사 전용 개인 허브 — 눈에 띄지 않는 입구 */
       footer .priv {
-        margin-left: 8px;
+        display: inline-block;
+        margin-left: 10px;
         text-decoration: none;
-        opacity: 0.12;
-        font-size: 12px;
-        transition: opacity 0.2s ease;
+        opacity: 0.45;
+        font-size: 15px;
+        filter: grayscale(0.2);
+        transition: opacity 0.2s ease, transform 0.2s ease;
       }
       footer .priv:hover,
       footer .priv:focus-visible {
-        opacity: 0.85;
+        opacity: 1;
+        transform: scale(1.15);
         outline: none;
       }
 

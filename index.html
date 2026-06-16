@@ -150,6 +150,19 @@
         font-size: 12px;
         padding: 18px 20px 28px;
       }
+      /* 교사 전용 개인 허브 — 눈에 띄지 않는 입구 */
+      footer .priv {
+        margin-left: 8px;
+        text-decoration: none;
+        opacity: 0.12;
+        font-size: 12px;
+        transition: opacity 0.2s ease;
+      }
+      footer .priv:hover,
+      footer .priv:focus-visible {
+        opacity: 0.85;
+        outline: none;
+      }
 
       @media (max-width: 600px) {
         .tiles {
@@ -172,7 +185,16 @@
       <main class="tiles" id="tiles"></main>
     </div>
 
-    <footer>Claude AI로 이 앱을 제작함 by 고은표</footer>
+    <footer>
+      Claude AI로 이 앱을 제작함 by 고은표
+      <a
+        href="https://geungschool-hub.github.io/geungschool-personal-hub/"
+        class="priv"
+        aria-label="교사 전용"
+        title="교사 전용"
+        >🔒</a
+      >
+    </footer>
 
     <script>
       /* =========================================================

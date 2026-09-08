@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>긍스쿨 수업 도구 모음</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EDF1F6;
+  --paper:#FFFFFF;
+  --paper-2:#F7F9FC;
+  --ink:#14203A;
+  --ink-2:#4A566B;
+  --ink-3:#78849A;
+  --line:#C9D3DF;
+  --line-soft:#E1E8F0;
+
+  --blue:#1255A0;
+  --blue-pastel:#C5E3F7;
+  --blue-wash:#EAF4FD;
+  --green:#2A7A38;
+  --green-pastel:#C3E9CC;
+  --green-wash:#EAF6EE;
+  --amber:#B4661A;
+  --amber-pastel:#F6DDB8;
+  --amber-wash:#FBF2E4;
+  --plum:#6B3F8C;
+  --plum-pastel:#DFCFEE;
+  --plum-wash:#F3EDF9;
+  --red:#B3382B;
+
+  --measure:74ch;
+}
+:root:not([data-theme="light"]){
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0F1621;
+    --paper:#17202D;
+    --paper-2:#1D2836;
+    --ink:#E4EBF5;
+    --ink-2:#A7B4C6;
+    --ink-3:#7C8A9E;
+    --line:#31404F;
+    --line-soft:#25303E;
+
+    --blue:#79B8EE;
+    --blue-pastel:#1D3E5E;
+    --blue-wash:#16283A;
+    --green:#7FCB8E;
+    --green-pastel:#1E4029;
+    --green-wash:#16281C;
+    --amber:#E4A45C;
+    --amber-pastel:#4A3418;
+    --amber-wash:#2C2114;
+    --plum:#C4A3DC;
+    --plum-pastel:#392A4A;
+    --plum-wash:#251C31;
+    --red:#E58374;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0F1621;
+  --paper:#17202D;
+  --paper-2:#1D2836;
+  --ink:#E4EBF5;
+  --ink-2:#A7B4C6;
+  --ink-3:#7C8A9E;
+  --line:#31404F;
+  --line-soft:#25303E;
+
+  --blue:#79B8EE;
+  --blue-pastel:#1D3E5E;
+  --blue-wash:#16283A;
+  --green:#7FCB8E;
+  --green-pastel:#1E4029;
+  --green-wash:#16281C;
+  --amber:#E4A45C;
+  --amber-pastel:#4A3418;
+  --amber-wash:#2C2114;
+  --plum:#C4A3DC;
+  --plum-pastel:#392A4A;
+  --plum-wash:#251C31;
+  --red:#E58374;
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  padding:0 20px 80px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:var(--measure); margin:0 auto;}
+
+/* ── 머리 ── */
+.masthead{
+  padding:56px 0 30px;
+  border-bottom:3px solid var(--ink);
+}
+.eyebrow{
+  font-size:12.5px; font-weight:700; letter-spacing:.16em;
+  color:var(--ink-3); text-transform:uppercase; margin:0 0 14px;
+}
+h1{
+  font-family:'Gowun Batang', 'Noto Serif KR', serif;
+  font-weight:700;
+  font-size:clamp(32px, 6vw, 46px);
+  line-height:1.25;
+  letter-spacing:-.01em;
+  margin:0 0 18px;
+  text-wrap:balance;
+}
+.lede{margin:0; color:var(--ink-2); font-size:16.5px;}
+.lede strong{color:var(--ink); font-weight:700;}
+
+.tally{
+  display:flex; flex-wrap:wrap; gap:0;
+  margin:26px 0 0; padding:0; list-style:none;
+  border-top:1px solid var(--line-soft);
+}
+.tally li{
+  flex:1 1 130px;
+  padding:14px 16px 12px 0;
+  border-right:1px solid var(--line-soft);
+}
+.tally li:last-child{border-right:none;}
+.tally b{
+  display:block;
+  font-family:'IBM Plex Mono', ui-monospace, monospace;
+  font-size:26px; font-weight:500; line-height:1.1;
+  font-variant-numeric:tabular-nums;
+  color:var(--blue);
+}
+.tally span{font-size:13px; color:var(--ink-3);}
+
+/* ── 차례 ── */
+nav.toc{
+  margin:30px 0 0;
+  padding:18px 20px;
+  background:var(--paper);
+  border:1px solid var(--line-soft);
+  border-radius:3px;
+}
+nav.toc h2{
+  font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 10px; font-weight:700;
+}
+nav.toc ol{margin:0; padding:0; list-style:none; display:grid; gap:2px;}
+nav.toc a{
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  color:var(--ink); text-decoration:none;
+  padding:5px 0;
+  border-bottom:1px dotted var(--line-soft);
+  font-size:15px; font-weight:500;
+}
+nav.toc li:last-child a{border-bottom:none;}
+nav.toc a:hover{color:var(--blue);}
+nav.toc a em{
+  font-style:normal; color:var(--ink-3); font-size:13px;
+  font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* ── 절 ── */
+section{margin:52px 0 0;}
+.section-title{
+  border-left:5px solid var(--blue);
+  background:var(--blue-pastel);
+  padding:11px 16px;
+  margin:0 0 6px;
+  font-size:19px; font-weight:900;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.section-note{
+  margin:0 0 22px; padding-left:21px;
+  color:var(--ink-2); font-size:14.5px;
+}
+section.green .section-title{border-left-color:var(--green); background:var(--green-pastel);}
+section.amber .section-title{border-left-color:var(--amber); background:var(--amber-pastel);}
+section.plum  .section-title{border-left-color:var(--plum);  background:var(--plum-pastel);}
+
+/* ── 항목 ── */
+.item{
+  background:var(--paper);
+  border-left:3px solid var(--blue);
+  padding:20px 22px 22px;
+  margin:0 0 12px;
+}
+section.green .item{border-left-color:var(--green);}
+section.amber .item{border-left-color:var(--amber);}
+section.plum  .item{border-left-color:var(--plum);}
+
+.item h3{
+  margin:0 0 4px;
+  font-size:18.5px; font-weight:700;
+  display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;
+  letter-spacing:-.01em;
+}
+.unit{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; font-weight:500;
+  color:var(--blue);
+  background:var(--blue-wash);
+  border:1px solid var(--blue-pastel);
+  padding:1px 7px; border-radius:2px;
+  letter-spacing:.02em;
+}
+section.green .unit{color:var(--green); background:var(--green-wash); border-color:var(--green-pastel);}
+section.amber .unit{color:var(--amber); background:var(--amber-wash); border-color:var(--amber-pastel);}
+section.plum  .unit{color:var(--plum);  background:var(--plum-wash);  border-color:var(--plum-pastel);}
+
+.one-line{
+  margin:0 0 14px;
+  font-size:15.5px; font-weight:500;
+  color:var(--ink);
+}
+.detail{margin:0; color:var(--ink-2); font-size:15px;}
+.detail + .detail{margin-top:9px;}
+.detail b{color:var(--ink); font-weight:700;}
+
+/* 주소 줄 */
+.addr{
+  display:flex; align-items:stretch; gap:0;
+  margin:0 0 14px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--paper-2);
+  overflow:hidden;
+}
+.addr + .addr{margin-top:-8px;}
+.addr a{
+  flex:1 1 auto; min-width:0;
+  font-family:'IBM Plex Mono', ui-monospace, monospace;
+  font-size:13px; line-height:1.5;
+  color:var(--blue); text-decoration:none;
+  padding:9px 12px;
+  overflow-x:auto; white-space:nowrap;
+}
+.addr a:hover{text-decoration:underline;}
+.addr .role{
+  flex:0 0 auto;
+  font-size:11.5px; font-weight:700; letter-spacing:.04em;
+  color:var(--ink-3);
+  padding:9px 10px;
+  border-right:1px solid var(--line-soft);
+  background:var(--paper);
+  white-space:nowrap;
+  align-self:stretch;
+  display:flex; align-items:center;
+}
+button.copy{
+  flex:0 0 auto;
+  font-family:inherit; font-size:12px; font-weight:700;
+  color:var(--ink-2);
+  background:var(--paper);
+  border:none; border-left:1px solid var(--line-soft);
+  padding:0 14px; min-height:44px;
+  cursor:pointer;
+}
+button.copy:hover{background:var(--blue-wash); color:var(--blue);}
+button.copy:focus-visible{outline:2px solid var(--blue); outline-offset:-2px;}
+button.copy.done{color:var(--green);}
+
+.meta{
+  display:flex; flex-wrap:wrap; gap:6px;
+  margin:13px 0 0; padding:0; list-style:none;
+}
+.meta li{
+  font-size:12px; color:var(--ink-2);
+  border:1px solid var(--line-soft);
+  background:var(--paper-2);
+  padding:2px 9px; border-radius:11px;
+}
+
+/* 주의 상자 */
+.caution{
+  margin:14px 0 0;
+  border-left:3px solid var(--red);
+  background:var(--paper-2);
+  padding:11px 15px;
+  font-size:14px; color:var(--ink-2);
+}
+.caution b{color:var(--red);}
+
+/* 맺음 */
+.closing{
+  margin:56px 0 0; padding:24px 0 0;
+  border-top:3px solid var(--ink);
+  font-size:14.5px; color:var(--ink-2);
+}
+.closing h2{
+  font-family:'Gowun Batang', serif;
+  font-size:20px; font-weight:700; color:var(--ink); margin:0 0 10px;
+}
+.closing p{margin:0 0 10px;}
+.closing p:last-child{margin-bottom:0;}
+
+@media (max-width:520px){
+  body{padding:0 14px 60px;}
+  .item{padding:17px 15px 18px;}
+  .addr .role{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important;}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">혜화여고 · 고은표</p>
+  <h1>제가 만든 수업 도구, 주소 모음입니다</h1>
+  <p class="lede">전부 <strong>브라우저만 있으면 열리는 웹</strong>입니다. 설치도, 앱 다운로드도 없습니다. 학생에게는 주소를 그대로 주시거나 QR로 띄우시면 되고, 대부분은 <strong>학생 폰·태블릿·전자칠판</strong>에서 그대로 돌아갑니다. 필요하신 것만 골라 쓰셔도 되고, 반 이름·문항만 바꿔 쓰실 수 있는 것도 있으니 편하게 말씀 주세요.</p>
+  <ul class="tally">
+    <li><b>30</b><span>공개된 주소</span></li>
+    <li><b>10</b><span>과학 인터랙티브</span></li>
+    <li><b>5</b><span>교사 업무 도구</span></li>
+    <li><b>7</b><span>학급 운영 앱</span></li>
+  </ul>
+</header>
+
+<nav class="toc">
+  <h2>차례</h2>
+  <ol>
+    <li><a href="#hub">① 허브 — 여기 하나만 알려 주셔도 됩니다<em>4</em></a></li>
+    <li><a href="#science">② 과학 수업 인터랙티브 (학생용)<em>10</em></a></li>
+    <li><a href="#report">③ 탐구 보고서 쓰기 가이드<em>2</em></a></li>
+    <li><a href="#teacher">④ 교사 업무 도구<em>5</em></a></li>
+    <li><a href="#class">⑤ 학급 운영 · 학생 앱<em>7</em></a></li>
+    <li><a href="#guide">⑥ 클로드 코드 시작 가이드<em>1</em></a></li>
+  </ol>
+</nav>
+
+<!-- ───────── 허브 ───────── -->
+<section id="hub">
+  <h2 class="section-title">① 허브 — 여기 하나만 알려 주셔도 됩니다</h2>
+  <p class="section-note">아래 도구들을 카드로 모아 둔 대문입니다. 개별 주소를 다 나눠 드릴 필요 없이 이 주소만 학생에게 주셔도 됩니다.</p>
+
+  <article class="item">
+    <h3>🎒 통합 허브 (대문)</h3>
+    <p class="one-line">과학 갈래와 담임 갈래로 갈라 주는 첫 화면.</p>
+    <div class="addr"><span class="role">대문</span><a href="https://geungschool-hub.github.io/" target="_blank" rel="noopener">https://geungschool-hub.github.io/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">두 갈래(🔬 과학 / 🏫 우리 반)로만 안내하는 아주 단순한 대문입니다. 학생이 주소 하나만 외우면 되도록 만들었습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🔬 과학 허브</h3>
+    <p class="one-line">아래 ②③의 과학 활동이 전부 카드로 붙어 있는 학생용 런처.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/geungschool-science-hub/" target="_blank" rel="noopener">https://geungschool-hub.github.io/geungschool-science-hub/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">새 활동을 만들어 올리면 카드가 한 칸 늘어납니다. 수업 시간에는 보통 이 주소를 전자칠판에 띄워 두고 "오늘은 네 번째 카드" 하는 식으로 씁니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🏫 담임(반) 허브</h3>
+    <p class="one-line">학급 운영 앱(선거·1인 1역·영단어 등)을 모아 둔 우리 반 포털.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/geungschool-class-hub/" target="_blank" rel="noopener">https://geungschool-hub.github.io/geungschool-class-hub/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">카드 목록과 반 이름이 코드 안 배열 한 곳에 모여 있어, <b>반 이름 한 줄과 카드 몇 칸만 고치면 다른 반 허브가 됩니다.</b> 쓰고 싶으신 분은 말씀 주시면 선생님 반 것으로 하나 만들어 드리겠습니다.</p>
+    <div class="addr"><span class="role">부록</span><a href="https://geungschool-hub.github.io/geungschool-class-hub/seat.html" target="_blank" rel="noopener">https://geungschool-hub.github.io/geungschool-class-hub/seat.html</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">같은 허브 안의 자리 배치 화면입니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🗂️ 개인 허브 (교사용)</h3>
+    <p class="one-line">교사 본인만 쓰는 업무 도구 링크판. 비밀번호로 잠깁니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/geungschool-personal-hub/" target="_blank" rel="noopener">https://geungschool-hub.github.io/geungschool-personal-hub/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">카드 목록을 <b>브라우저 안에 암호화해서만</b> 보관합니다(서버로 안 나갑니다). 대신 비밀번호를 잊으면 복구가 안 되고, 기기를 바꾸면 처음부터 다시 담아야 합니다. 링크판이 필요 없으시면 아래 ④의 도구 주소를 즐겨찾기에 직접 넣으시는 편이 낫습니다.</p>
+    <ul class="meta"><li>기기 안에만 저장</li><li>비밀번호 분실 시 복구 불가</li></ul>
+  </article>
+</section>
+
+<!-- ───────── 과학 ───────── -->
+<section id="science" class="green">
+  <h2 class="section-title">② 과학 수업 인터랙티브 (학생용)</h2>
+  <p class="section-note">전부 로그인 없이 열립니다(복습 퀴즈만 예외). 아래 순서는 「생물의 유전」 진도 순서입니다.</p>
+
+  <article class="item">
+    <h3>🧬 ChromoLab <span class="unit">세포분열 · 유전적 다양성</span></h3>
+    <p class="one-line">염색체를 손으로 끌어 체세포분열·감수분열을 만들고, 수정으로 자손의 다양성까지 이어 보는 도구.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/chromolab/" target="_blank" rel="noopener">https://geungschool-hub.github.io/chromolab/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">그림을 보여 주는 자료가 아니라 <b>학생이 염색체를 직접 옮겨 분열을 재현하는</b> 도구입니다. 감수분열로 만든 생식세포를 수정시키면 자손 조합이 몇 가지까지 나오는지 눈으로 확인됩니다.</p>
+    <p class="detail">제일 먼저 만든 것이라, 이후 활동들의 드래그 방식과 애니메이션 규약이 전부 여기서 나왔습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🎲 유전형질 전달 모의실험 <span class="unit">유전 1-1</span></h3>
+    <p class="one-line">부모의 대립유전자 막대를 뽑아 자녀의 유전자형·표현형을 완성하고, 가상 자녀 10,000명까지 굴려 보는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/gene-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/gene-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">교과서 18쪽 활동의 웹 버전입니다. 몇 명만 뽑아서는 3:1이 잘 안 보이는데, 표본을 10,000명까지 키우면 이론값으로 수렴하는 것이 화면에서 그대로 보입니다. <b>"왜 우리 조는 안 나왔지"가 자연스럽게 표본 크기 이야기로 넘어갑니다.</b></p>
+    <p class="detail">우성/열성, 상염색체/성염색체를 단추로 바꿔 가며 같은 조작을 반복할 수 있어 비교가 쉽습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🌳 가계도 분석하기 <span class="unit">유전 1-2</span></h3>
+    <p class="one-line">PTC 미맹·적록색맹 가계도에서 우열과 상·성염색체를 판정하고, 그 근거가 된 가족을 직접 짚는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/pedigree-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/pedigree-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">판정만 시키면 찍어서 맞히기 때문에, <b>"왜 그렇게 판정했는지"의 근거 가족을 가계도에서 탭으로 지목하게</b> 했습니다. 그다음 14명의 유전자형을 채워 채점하고, 색맹 대립유전자가 어느 경로로 전달되었는지 추적합니다.</p>
+    <p class="detail">교과서 23쪽 「해보기」를 옮긴 것이라 그대로 수업에 넣기 좋습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🧬 염색체 비분리 모의실험 <span class="unit">유전 1-3</span></h3>
+    <p class="one-line">21번 염색체를 끌어 정상 분열 · 감수 1분열 비분리 · 감수 2분열 비분리를 차례로 만들어 보는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/nondisj-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/nondisj-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">교과서 31쪽 그림 Ⅰ-18을 학생이 직접 만들게 한 것입니다. 세 라운드를 손으로 만들어 보면 생식세포 4개의 염색체 수가 <b>0 : 4 냐 1 : 1 이냐로 갈린다는 것이 스스로 드러납니다</b> — 이게 1분열 비분리와 2분열 비분리를 가르는 급소입니다.</p>
+    <p class="detail">뒤에 연습 5문항과 가계도 3문항이 붙어 있고, 힌트가 2단으로 나와서 못 푸는 학생도 끝까지 갑니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🧫 유전물질을 찾는 세 실험 <span class="unit">유전 1-4</span></h3>
+    <p class="one-line">그리피스(1928) → 에이버리(1944) → 허시·체이스(1952)를 차례로 실행해 보는 조작 무대.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/dnaproof-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/dnaproof-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">주사기에 넣을 것, 처리할 효소, 표지할 물질을 <b>학생이 고르고 결과를 관찰합니다.</b> 교과서가 글로만 지나가는 뒤 두 실험을 조작 가능한 무대로 만든 것이 이 활동의 이유입니다.</p>
+    <p class="detail">마지막에 3×4 사슬판이 있어서 <b>"n번째 실험이 남긴 질문 = (n+1)번째 실험이 던진 질문"</b>을 학생이 직접 잇습니다. 세 실험이 왜 이 순서인지가 여기서 나옵니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>⚖️ 메셀슨과 스탈 — DNA 복제 방식 가려내기 <span class="unit">유전 1-5</span></h3>
+    <p class="one-line">보존적·반보존적·분산적 세 모델을 굴려, 무거운 질소로 생긴 띠가 어느 모델을 지우는지 가려내는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/meselson-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/meselson-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">띠를 그림으로 주지 않고 <b>가닥 조성에서 계산해서 그립니다</b>(높이 = 밀도, 굵기 = 양). 그래서 학생이 모델을 바꾸면 띠가 저절로 달라집니다.</p>
+    <p class="detail">핵심은 순서입니다. <b>1회 복제 결과만으로는 분산적 복제를 지울 수 없다</b>는 것을 1세대 공개 → 문항 → 2세대 공개 순서로 박아 두어, 성급하게 결론 내리는 길을 막았습니다. 교과서 46쪽 그림 Ⅰ-31의 웹 버전입니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>⛓️ DNA 복제 모의실험 <span class="unit">유전 1-5</span></h3>
+    <p class="one-line">풀린 두 가닥에 뉴클레오타이드를 직접 붙여, 왜 한쪽만 조각으로 합성되는지 조작으로 알아내는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/dna-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/dna-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">3′ 말단 규칙을 <b>코드가 강제합니다.</b> 반대 방향으로 붙이려 하면 아예 안 붙기 때문에, 선도가닥과 지연가닥이 갈리는 이유를 설명으로 듣는 대신 손으로 부딪혀서 알게 됩니다.</p>
+    <p class="detail">사다리 모양 12국면 연출이 붙어 있어, 중합효소가 프라이머에 붙어 → 이동하며 → 뒤에 가닥을 깔고 지나가는 과정을 단계별로 되돌려 볼 수 있습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🧵 단백질 합성 모의실험 <span class="unit">유전 2-1</span></h3>
+    <p class="one-line">주형 DNA로 mRNA를 전사하고, 코돈표로 tRNA를 골라 폴리펩타이드를 완성하는 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/protein-sim/" target="_blank" rel="noopener">https://geungschool-hub.github.io/protein-sim/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">교과서 66~67쪽 탐구입니다. <b>앱이 답을 미리 알려 주면 성취기준이 죽기 때문에</b>, 도킹이 끝난 뒤에만 결과를 공개하도록 짰습니다.</p>
+    <p class="detail">마지막에 염기 하나를 바꿔 돌연변이 다섯 가지 결과를 비교해 볼 수 있습니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>📝 생명과학 복습 퀴즈</h3>
+    <p class="one-line">일반선택 생명과학 단원별 복습 퀴즈. 학번·PIN으로 들어가 진도와 완성도를 확인합니다.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://lifescience-quiz.web.app/" target="_blank" rel="noopener">https://lifescience-quiz.web.app/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">교사가 문항을 올리면 학생 화면에 카드가 한 장씩 붙습니다. 누가 어디까지 풀었는지 남고, 반별 응답 기록을 CSV로 받을 수 있습니다.</p>
+    <p class="detail">문항 형식은 선택형이고, 해설이 함께 뜹니다. 다른 과목으로도 만들 수 있는 구조라 필요하시면 말씀 주세요.</p>
+    <ul class="meta"><li>학번 · PIN 로그인</li><li>응답 기록 CSV</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>📝 생물의 유전 복습 퀴즈</h3>
+    <p class="one-line">진로선택 「생물의 유전」 전용 퀴즈. 위 퀴즈와 같은 학번·PIN으로 들어갑니다.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://lifescience-quiz.web.app/gen" target="_blank" rel="noopener">https://lifescience-quiz.web.app/gen</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">같은 앱의 다른 과목 갈래입니다. 학생은 계정을 새로 만들 필요 없이 같은 로그인으로 두 과목을 오갑니다.</p>
+    <ul class="meta"><li>학번 · PIN 로그인</li></ul>
+  </article>
+</section>
+
+<!-- ───────── 보고서 ───────── -->
+<section id="report" class="amber">
+  <h2 class="section-title">③ 탐구 보고서 쓰기 가이드</h2>
+  <p class="section-note">학생용 작성 가이드와, 제출을 받는 교사용 화면이 한 벌입니다.</p>
+
+  <article class="item">
+    <h3>✍️ 과학 탐구 보고서 쓰기</h3>
+    <p class="one-line">주장 · 논거 · 고찰을 중심으로 탐구 보고서 쓰는 법을 11화면으로 익히는 학생용 가이드.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/report-guide/" target="_blank" rel="noopener">https://geungschool-hub.github.io/report-guide/</a><button class="copy" type="button">복사</button></div>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/report-guide/admin.html" target="_blank" rel="noopener">https://geungschool-hub.github.io/report-guide/admin.html</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">학생들의 실제 약점이 <b>"사실만 나열하고 해석을 못 한다 · 주장과 사실을 구분 못 한다"</b>여서, 자료 조사법이 아니라 주장–논거–고찰을 축으로 다시 짰습니다. 단계마다 좋은 예 👍 / 나쁜 예 👎를 나란히 놓고, ✏️ 직접 해보기 칸에 쓴 것이 자동 저장됩니다.</p>
+    <p class="detail">마지막 화면에서 단계별 입력이 <b>탐구 계획서 한 장으로 취합</b>되어, PDF로 뽑거나 그 자리에서 제출됩니다. 교사용 주소로 들어가면 제출 현황이 실시간으로 쌓이고 CSV로 받아집니다(첫 접속 때 비밀번호를 설정합니다).</p>
+    <ul class="meta"><li>인용·출처 표기법 포함</li><li>자기점검 13항목</li><li>PDF 내보내기</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>🔁 융합과학탐구 — 후속 탐구 보고서 가이드</h3>
+    <p class="one-line">1학기 탐구에서 아쉬웠던 점에서 다시 출발하는 후속 보고서를 5화면으로 쓰는 가이드.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/yoonghob-guide/" target="_blank" rel="noopener">https://geungschool-hub.github.io/yoonghob-guide/</a><button class="copy" type="button">복사</button></div>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/yoonghob-guide/admin.html" target="_blank" rel="noopener">https://geungschool-hub.github.io/yoonghob-guide/admin.html</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">위 보고서 가이드를 3학년 융합과학탐구 2학기 수행평가용으로 개조한 것입니다. <b>서론에 "1학기에 아쉬웠던 점", 고찰에 "그 아쉬움이 보완되었나"가 틀에 박혀 있어</b>, 후속 탐구가 앞 탐구와 끊기지 않습니다.</p>
+    <p class="detail">마지막 화면이 입력 9칸을 보고서 한 편으로 취합해 제출·PDF·전체 복사 중 고르게 합니다. 학기가 끝나면 마감 스위치 한 줄로 제출을 닫습니다.</p>
+  </article>
+</section>
+
+<!-- ───────── 교사 도구 ───────── -->
+<section id="teacher" class="plum">
+  <h2 class="section-title">④ 교사 업무 도구</h2>
+  <p class="section-note">전부 <b>입력한 내용이 그 기기 브라우저에만 저장</b>됩니다. 서버로 나가지 않는 대신, 기기를 바꾸면 내보내기·불러오기로 옮기셔야 합니다.</p>
+
+  <article class="item">
+    <h3>🧮 문항 배점 계산기</h3>
+    <p class="one-line">정답 분포 · 배점 합 · 난이도 정합성을 실시간으로 점검하고, 상중하 문항 수만 주면 배점을 자동으로 짜 줍니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/score-calc/" target="_blank" rel="noopener">https://geungschool-hub.github.io/score-calc/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">시험 출제할 때 <b>①번 답이 너무 많지 않은지 ②배점 합이 100인지 ③어려운 문항에 배점이 더 갔는지</b>를 한 화면에서 봅니다. 상·중·하 문항 수와 총점만 넣으면 하≤중≤상 순서를 지키면서 합이 정확히 맞는 배점을 자동으로 계산합니다.</p>
+    <p class="detail">여러 시험을 저장해 두고 오갈 수 있고, JSON으로 내보내기·불러오기와 인쇄가 됩니다. 출제 시즌마다 제일 많이 쓰는 도구입니다.</p>
+    <ul class="meta"><li>오프라인 동작</li><li>다중 시험 저장</li><li>인쇄 · JSON</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>📋 발표 관찰 체크리스트</h3>
+    <p class="one-line">발표를 들으면서 학생별로 관찰을 찍어 두고, 그 기록으로 세특 초안까지 뽑는 교사용 화면.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/present-check/" target="_blank" rel="noopener">https://geungschool-hub.github.io/present-check/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">진로 심화 탐구 발표용으로 만들었지만 발표 수업이면 그대로 씁니다. 폰을 세로로 들고 <b>한 손으로 찍을 수 있게</b> 단추를 크게 잡았고, 분반·발표일·번호로 걸러 봅니다.</p>
+    <p class="detail">명단은 붙여넣기로 넣고, 모아 둔 관찰에서 <b>세특 초안 문구를 뽑아 글자 수까지 세어 줍니다.</b> 백업·복원이 있어 학기 중간에 기기를 바꿔도 됩니다.</p>
+    <ul class="meta"><li>폰 세로 한 손 조작</li><li>세특 초안 · 글자 수</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>✅ 출결 체크리스트</h3>
+    <p class="one-line">반별·교과별 출결을 폰에서 체크하는 도구. 홈 화면에 앱처럼 설치됩니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/ai-tool/attendance-checklist_mobile/" target="_blank" rel="noopener">https://geungschool-hub.github.io/ai-tool/attendance-checklist_mobile/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">명렬표와 학사일정을 넣어 두고 수업 들어가서 체크만 합니다. PWA라 홈 화면에 추가하면 앱처럼 열리고, 인터넷이 끊겨도 동작합니다.</p>
+    <ul class="meta"><li>PWA · 오프라인</li><li>엑셀 명렬표 읽기</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>🗒️ 할 일 관리</h3>
+    <p class="one-line">교사 개인 업무 목록. 마감과 상태만 있는 아주 단순한 도구입니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/todo-geung/" target="_blank" rel="noopener">https://geungschool-hub.github.io/todo-geung/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">공문·업무가 뒤섞여 밀릴 때 쓰려고 만든 것이라 기능이 적습니다. 협업이나 공유 기능은 없고, 브라우저 하나에서 혼자 씁니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>📚 생기부 통합 작성 도우미</h3>
+    <p class="one-line">행특 · 창체 · 교과 세특을 <b>한 학생 카드 안에서</b> 다루는 작성 도구.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/saengbu/" target="_blank" rel="noopener">https://geungschool-hub.github.io/saengbu/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">담임과 교과가 갈라져 있어 한 학생을 두 번 열어야 하는 게 불편해서 만들었습니다. 평소 관찰 누가기록을 수시로 적어 두고, 기존 메모·수행평가 결과를 붙여넣어 재료로 씁니다.</p>
+    <p class="detail"><b>2026 기재요령의 글자 수 한도</b>(행특 300자 · 진로활동 500자 등)를 넣어 두었고, 금칙어·기재 불가 표현을 오프라인에서 검사합니다. AI 초안 기능은 쓰시려면 <b>선생님 개인 API 키가 따로 필요</b>합니다 — 이 부분은 같이 봐 드리겠습니다.</p>
+    <div class="caution"><b>개인정보 안내.</b> 입력한 학생 정보는 서버로 가지 않고 그 기기 브라우저에만 남습니다. 공용 PC에서 쓰신 뒤에는 반드시 데이터를 지워 주세요.</div>
+  </article>
+</section>
+
+<!-- ───────── 학급 ───────── -->
+<section id="class">
+  <h2 class="section-title">⑤ 학급 운영 · 학생 앱</h2>
+  <p class="section-note">담임 업무용입니다. 반 이름·인원만 바꾸면 다른 반에서도 그대로 돌아가는 것이 대부분입니다.</p>
+
+  <article class="item">
+    <h3>🗳️ 학급 임원 선거</h3>
+    <p class="one-line">학생은 자기 폰으로 기표하고, 교사는 전자칠판에서 「正」자로 개표하는 선거 한 벌.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/class-vote/" target="_blank" rel="noopener">https://geungschool-hub.github.io/class-vote/</a><button class="copy" type="button">복사</button></div>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/class-vote/admin.html" target="_blank" rel="noopener">https://geungschool-hub.github.io/class-vote/admin.html</a><button class="copy" type="button">복사</button></div>
+    <p class="detail"><b>다른 선생님께는 교사용 주소만 알려 드리면 됩니다.</b> 들어가서 우리 반 투표소를 새로 만들면(투표소 이름·비밀번호) DB가 반별로 완전히 분리되고, 학생용 QR이 자동으로 그 방으로 연결됩니다. 같은 시간에 여러 반이 동시에 선거해도 섞이지 않습니다.</p>
+    <p class="detail">진행 중에는 투표함에 용지가 떨어지는 연출과 실시간 투표수·명부가 뜹니다. 개표는 표를 무작위 순서로 한 장씩 넘기며 「正」자를 쌓고, 배경음악과 당선 발표까지 갑니다. <b>후보가 한 명이면 자동으로 찬반 투표</b>가 되고, 부회장 선거는 [새 선거]로 이어서 엽니다.</p>
+    <p class="detail">비밀투표를 지키려고 <b>표와 명부를 분리해서 저장</b>합니다 — 누가 투표했는지는 알 수 있어도 누구를 찍었는지는 알 수 없습니다.</p>
+    <ul class="meta"><li>반별 투표소 분리</li><li>학생 QR 자동</li><li>「正」자 개표 · 개표 BGM</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>💺 두근두근 자리뽑기</h3>
+    <p class="one-line">자리 배치를 전자칠판에서 뽑는 도구. 미리 지정한 학생은 고정한 채 나머지만 돌립니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/ai-tool/class%20seat%20change/%EB%91%90%EA%B7%BC%EB%91%90%EA%B7%BC_%EC%9E%90%EB%A6%AC%EB%BD%91%EA%B8%B0_v2_%EB%A7%88%EA%B0%9C%EC%A1%B0%20%EB%B2%84%EC%A0%84.html" target="_blank" rel="noopener">https://geungschool-hub.github.io/ai-tool/class seat change/두근두근_자리뽑기_v2_마개조 버전.html</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">1인 자리 · 2명씩 · 4명 모둠 · 6명 모둠 배치를 고르고, 앞자리/뒷자리 조건과 짝 조건을 걸 수 있습니다. <b>시력·키 때문에 앞에 앉혀야 하는 학생은 먼저 자리를 지정해 두면 뽑기에서 빠집니다</b>(공개해도 되는 조건), 공개하기 곤란한 조건은 비밀 조건 탭에 따로 넣습니다.</p>
+    <div class="caution"><b>출처 안내.</b> 이건 제가 처음부터 만든 게 아니라 <b>기존 「두근두근 자리뽑기」를 받아서 고쳐 쓴 버전</b>입니다. 다른 학교로 돌리실 때는 원 제작자 표기를 확인해 주세요.</div>
+  </article>
+
+  <article class="item">
+    <h3>🎲 번호 뽑기</h3>
+    <p class="one-line">발표자·순서를 뽑는 무작위 번호 뽑기. 전자칠판에 띄워 놓고 씁니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/random-picker/" target="_blank" rel="noopener">https://geungschool-hub.github.io/random-picker/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">인원만 정하면 바로 씁니다. 화면 색을 네 가지(하늘·분홍·민트·포도) 중에 고를 수 있어서, 반 분위기에 맞춰 띄워 둡니다.</p>
+  </article>
+
+  <article class="item">
+    <h3>🐤 얼리버드</h3>
+    <p class="one-line">아침 일찍 온 학생이 전자칠판에서 스스로 출석을 찍는 학급 특색 활동.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/early-bird/" target="_blank" rel="noopener">https://geungschool-hub.github.io/early-bird/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">교실 전자칠판에 상시 띄워 둡니다. <b>07:40 이전에 자기 번호를 누른 학생만 인정</b>되고 그 이후에는 단추가 잠깁니다. 하루 한 번만 체크되고, 이번 주 몇 번 왔는지가 번호 밑에 계속 표시됩니다.</p>
+    <p class="detail">기준 시각과 인원은 코드 위쪽 값 하나로 바뀌니, 다른 시각으로 쓰고 싶으시면 말씀 주세요.</p>
+    <ul class="meta"><li>전자칠판 상시 표시</li><li>주간 누적 집계</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>✅ 1인 1역 기록</h3>
+    <p class="one-line">학생이 자기가 맡은 1인 1역 수행을 직접 기록하는 앱.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/1p1t/" target="_blank" rel="noopener">https://geungschool-hub.github.io/1p1t/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">학생은 자기 번호와 PIN으로 들어가 오늘 한 일을 남기고, 담임은 전체 현황을 봅니다. 학기 말에 <b>1인 1역 관련 행특 재료가 자동으로 쌓여 있는 게 제일 큰 이득</b>이었습니다.</p>
+    <p class="detail">입장 화면에는 번호(01~26)만 뜹니다 — 이름과 역할은 로그인 뒤에야 나오도록 바꿨습니다. 명단이 소스코드에 박혀 있으면 주소만 알아도 다 읽히기 때문입니다.</p>
+    <ul class="meta"><li>학번 · PIN 로그인</li><li>명단은 로그인 후에만</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>📚 영단어 학습</h3>
+    <p class="one-line">매일 열리는 영단어 암기 챌린지. 랭킹과 연속 학습 일수로 끌고 갑니다.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://gongju7-vocab.web.app/" target="_blank" rel="noopener">https://gongju7-vocab.web.app/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">단어장(능률VOCA·워드마스터)을 넣어 두고 <b>정해진 요일에만 그날 분량이 열립니다.</b> 연습은 무제한이지만 <b>랭킹에는 첫 시도만 반영</b>돼서, 여러 번 풀어 점수를 올리는 길을 막아 두었습니다.</p>
+    <p class="detail">관리자 화면에서 진도 초기화, 점수 보정, 오늘 분량 다시 열기를 합니다. 학급 단위로 쓰기 좋고, 다른 반 것으로 새로 세우는 것도 됩니다.</p>
+    <ul class="meta"><li>학번 · PIN 로그인</li><li>요일별 개방</li><li>첫 시도만 랭킹</li></ul>
+  </article>
+
+  <article class="item">
+    <h3>🗓️ 수강신청 사전 점검</h3>
+    <p class="one-line">학생이 고른 과목 조합이 이수 조건을 만족하는지 그 자리에서 확인해 주는 도구.</p>
+    <div class="addr"><span class="role">학생</span><a href="https://geungschool-hub.github.io/ai-tool/%EC%88%98%EA%B0%95%EC%8B%A0%EC%B2%AD%EC%A0%90%EA%B2%80/" target="_blank" rel="noopener">https://geungschool-hub.github.io/ai-tool/수강신청점검/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">학번·이름을 넣고 학기별로 과목을 골라 나가면, 학업설계서의 이수 규칙에 걸리는 조합을 바로 잡아 줍니다. <b>수강신청 기간에 상담하러 오는 학생 줄을 줄이려고</b> 만들었습니다.</p>
+    <p class="detail">규칙은 우리 학교 25학년도 입학생 기준으로 넣어 두었으니, 다른 학년도·다른 학교 조건이면 고쳐야 합니다.</p>
+  </article>
+</section>
+
+<!-- ───────── 가이드 ───────── -->
+<section id="guide" class="amber">
+  <h2 class="section-title">⑥ 클로드 코드 시작 가이드</h2>
+  <p class="section-note">"이런 걸 어떻게 만드셨어요"라고 물어보시는 분들께 드리려고 만든 설치·시작 안내입니다.</p>
+
+  <article class="item">
+    <h3>🚀 선생님을 위한 클로드 코드 시작 가이드</h3>
+    <p class="one-line">코딩을 몰라도 위 도구 같은 걸 만들 수 있게, 설치부터 첫 작업까지 한 장으로 안내합니다.</p>
+    <div class="addr"><span class="role">교사</span><a href="https://geungschool-hub.github.io/claude-guide/" target="_blank" rel="noopener">https://geungschool-hub.github.io/claude-guide/</a><button class="copy" type="button">복사</button></div>
+    <p class="detail">위 도구들은 전부 클로드 코드로 만들었습니다. 처음 안내문에는 빨간 경고 상자가 여덟 개나 있었는데 <b>"이래서야 하고 싶겠냐"</b>는 말을 듣고, <b>"이 세 가지만 지키면 됩니다"</b>로 뒤집고 나머지는 복사해서 붙일 수 있는 문장으로 바꿨습니다.</p>
+    <p class="detail">글씨를 크게 잡아 두어 화면에 띄워 놓고 따라 하기 좋습니다. 막히시면 옆에서 같이 보겠습니다.</p>
+  </article>
+</section>
+
+<div class="closing">
+  <h2>같이 쓰실 때</h2>
+  <p><b>그냥 쓰셔도 됩니다.</b> 학생에게 주소만 주시면 되고, 따로 계정을 만들어 드릴 필요도 없습니다. 로그인이 있는 것(복습 퀴즈 · 영단어 · 1인 1역)만 명단 등록이 필요하니 그건 말씀 주세요.</p>
+  <p><b>선생님 반·과목 것으로 만드는 것도 됩니다.</b> 담임 허브·선거·얼리버드·복습 퀴즈는 반 이름과 명단만 갈아 끼우면 그대로 돌아갑니다. 문항이나 활동 내용을 다른 과목으로 바꾸는 것도 어렵지 않습니다.</p>
+  <p>고치면 좋겠는 점, 수업에서 안 맞았던 점은 편하게 말씀해 주세요. 대부분 그날 안에 고쳐서 올립니다.</p>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('button.copy');
+  if(!btn) return;
+  var link = btn.parentElement.querySelector('a');
+  if(!link) return;
+  var url = link.getAttribute('href');
+  var done = function(){
+    var prev = btn.textContent;
+    btn.textContent = '복사됨';
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = prev; btn.classList.remove('done'); }, 1400);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(url, done); });
+  } else {
+    fallback(url, done);
+  }
+});
+function fallback(text, cb){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); cb(); } catch(err) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
